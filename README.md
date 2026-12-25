@@ -8,12 +8,16 @@
 
 ```text
 科技claude/
-├── SKILL.md                                     # 主 Skill 指令（核心双舞台、决策矩阵、10大巧思、交付与QA）
+├── SKILL.md                                     # 主 Skill 指令（双舞台、决策矩阵、10大巧思、自动B-roll闭环、交付与QA）
 ├── README.md                                    # 仓库说明文档
+├── .env.example                                 # 可选 Pexels/Pixabay 免费 API Key 配置模板（不填也能免 Key 兜底运行）
+├── scripts/
+│   └── broll_fetcher.py                         # 内置三路自动找 B-roll CLI（零第三方依赖：stock / clip / science）
 └── references/
     ├── decision-matrix-and-transitions.md       # 五维载体路由规则、帧级转场参数、9条源视频实证对照表
     ├── screen-demo-playbook.md                  # 屏幕演示 10 大高阶巧思完全手册
-    └── visual-and-card-spec.md                  # 全局色彩/字体/安全区令牌 + 12 大标准信息卡组件库
+    ├── visual-and-card-spec.md                  # 全局色彩/字体/安全区令牌 + 12 大标准信息卡组件库
+    └── auto-broll-workflow.md                   # 自动 B-roll 检索、精准切片下载与合规入轨工作流
 ```
 
 ## 核心亮点
@@ -22,6 +26,7 @@
 - **0.4s 缩窗收圆丝滑转场**：告别生硬跳切与廉价炫光转场，全屏口播平滑缩小飞向右上角圆角矩形并收圆为头像 PiP。
 - **屏幕演示 10 大高阶巧思**：底窗压暗局部抽离放大、极速放大打字机 + 手绘红线同步下划、左词右图逐句高亮同步预览、3D 微倾侧让位、红笔手绘圈出 + 读回校验卡、字符串爆炸拆解、实体 3D 键帽与拖拽动效、三节点跳跃状态胶囊、三列问号卡翻牌、左步右果测试核验矩阵。
 - **12 大标准信息卡 + 合规微标**：内置 VS 对比卡、双进度条倍率卡、公式卡、暂停截图交互总表、三步口诀卡、评论区 CTA 浮条等全套组件规范，并强制标注 `客户端实录` / `操作示意` / `示例数据` 防杠微标。
+- **内置三路自动找 B-roll 引擎**：集成 `scripts/broll_fetcher.py`（纯 Python 标准库 + `yt-dlp` + `ffmpeg`），剪辑时可按分镜自动检索并精准切片下载实拍空镜（`stock`）、官方发布/Demo 片段（`clip`）与科普/历史资料（`science`），同步输出带来源与版权标注的 `broll_manifest.md`。
 
 ## 安装与使用
 
