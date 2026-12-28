@@ -21,5 +21,16 @@
 | 方木操作引导 | [9 条样片与转场](./references/decision-matrix-and-transitions.md) · [10 种录屏手法](./references/screen-demo-playbook.md) |
 | FredTalk 视觉设计 | [12 个动画组件与 7 种文字背景](./references/fred-keynote-and-3d-playbook.md) |
 | NanXi 情境叙事 | [横屏剪辑手册](./references/nanxi-playbook.md) · [236 段时间轴](./references/nanxi-timeline.md) |
+| 视觉节奏与音画核对 | [三级事件、实测基准与操作说明](./references/visual-rhythm.md) · [自动检测脚本](./scripts/analyze_visual_rhythm.py) |
 | 统一包装 | [色板、字幕、安全区与 12 种信息卡](./references/visual-and-card-spec.md) · [品牌底板脚本](./scripts/render_juer_bg.py) |
 | 按需补充素材 | [三路 B-roll 工作流](./references/auto-broll-workflow.md) · [检索脚本](./scripts/broll_fetcher.py) · [可选配置](./.env.example) |
+
+## 本地检测成片节奏
+
+在 Skill 根目录运行以下命令。需要 Python、NumPy、SciPy、OpenCV、FFmpeg 与 ffprobe，详见[安装和使用说明](./references/visual-rhythm.md)。
+
+```bash
+python3 scripts/analyze_visual_rhythm.py "成片.mp4" --out "检查/成片第一版"
+```
+
+输出新目录中的 `rhythm.md` 和 `frames.csv`，可按时间码回看主区长停留、密集变化与底区活动。附加 `--events checked.csv` 可统计已核对的有效动作、主要换景和关键词偏移。
