@@ -14,7 +14,7 @@
 
 1. 先读 [主 Skill](./SKILL.md) 选择画面和节奏。录屏能看清就保留，推近、回真人和换底色都由内容触发。
 2. 使用 [15 项分镜模板与三轮验收](./references/shot-plan-and-qa.md)，按实际需要查以下参考。
-3. 外部资料有明确缺口时才检索。素材脚本支持环境检查、搜索和下载，剪辑 Agent 负责筛选、标注和整理清单。
+3. 操作和实测优先用自有录屏，抽象句或黑底需要画面时按句意检索外部素材。素材脚本支持环境检查、搜索和下载，剪辑 Agent 负责筛选、标注和整理清单。
 
 | 需求 | 参考 |
 | --- | --- |
@@ -22,6 +22,7 @@
 | FredTalk 视觉设计 | [12 个动画组件与 7 种文字背景](./references/fred-keynote-and-3d-playbook.md) |
 | NanXi 情境叙事 | [横屏剪辑手册](./references/nanxi-playbook.md) · [236 段时间轴](./references/nanxi-timeline.md) |
 | 视觉节奏与音画核对 | [三级事件、实测基准与操作说明](./references/visual-rhythm.md) · [自动检测脚本](./scripts/analyze_visual_rhythm.py) |
+| Juer 出镜与改稿 | [审片规则、人像形态菜单、改稿流程](./references/juer-review-rules.md) · [项目协作记录](./CLAUDE.md) |
 | 统一包装 | [色板、字幕、安全区与 12 种信息卡](./references/visual-and-card-spec.md) · [品牌底板脚本](./scripts/render_juer_bg.py) |
 | 按需补充素材 | [三路 B-roll 工作流](./references/auto-broll-workflow.md) · [检索脚本](./scripts/broll_fetcher.py) · [可选配置](./.env.example) |
 

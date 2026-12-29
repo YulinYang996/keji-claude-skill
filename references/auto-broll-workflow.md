@@ -1,6 +1,6 @@
 # 自动 B-roll 素材检索与入轨工作流（内置 `broll_fetcher.py`）
 
-先在分镜中写明缺少哪一段画面、想让观众看懂什么。已有录屏、真实结果或图解足够时跳过整个流程。只有明确缺少情境、官方演示或资料时才检索。需要本人实测的镜头缺失时标待补录。
+先在分镜中写明缺少哪一段画面、想让观众看懂什么。操作和实测句已有录屏或真实结果时跳过。抽象句、情绪句或黑底需要画面时，按这句话的意思检索相近画面，不拿无关的本片录屏凑数。需要本人实测的镜头缺失时标待补录。
 
 在 Skill 根目录运行下列命令。脚本负责检查环境、检索和下载，剪辑 Agent 负责筛选、核对来源和填写清单。视频检索与切片按需使用 yt-dlp 和 ffmpeg。
 
@@ -31,7 +31,7 @@ python3 scripts/broll_fetcher.py check
 
 | 路由 `--type` | 数据源（自动路由） | 检索词改写铁律 |
 | :--- | :--- | :--- |
-| **`stock`**（实拍空镜） | 已配 Key 用 **Pexels + Pixabay**；免 Key 自动回退 **YouTube 无水印空镜 + Wikimedia** | **必须翻译为具体英文视觉画面词**（主语 + 动作 + 场景/光线），禁用抽象词。例：“加班做周报” → `"tired office worker laptop desk night"` |
+| **`stock`**（实拍空镜） | 已配 Key 用 **Pexels + Pixabay**；免 Key 自动回退 **YouTube 无水印空镜 + Wikimedia** | **必须翻译为具体英文视觉画面词**（主语 + 动作 + 场景/光线），禁用抽象词。出镜片优先选与实景同色系的素材，逐项核对授权和是否 AI 生成。例：“加班做周报” → `"tired office worker laptop desk night"` |
 | **`clip`**（发布会/热点/Demo） | **YouTube (`yt-dlp` 检索 + 精准时间段切片)** | 用**英文原名 + 官方/场景词**。例：`"OpenAI keynote live demo"`、`"Three.js 3D animation showcase"` |
 | **`science`**（科普/历史/论文资料） | **Wikimedia Commons + NASA + Internet Archive**（逐项核对授权） | 用**标准英文学科词/专有名词**。例：`"neural network data center server"`、`"silicon wafer microchip cleanroom"` |
 
